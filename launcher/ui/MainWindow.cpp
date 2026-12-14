@@ -902,17 +902,14 @@ void MainWindow::on_actionCopyInstance_triggered()
 
 void MainWindow::addInstance(const QString& url, const QMap<QString, QString>& extra_info)
 {
-    // Only modrinth:// links for a specific pack may open the dialog; files and other URLs are not importable.
+    // Files and links are not importable; only the curated modpacks can be installed.
     if (!url.isEmpty()) {
-        const bool isModrinthPack = QUrl(url).scheme().compare("modrinth", Qt::CaseInsensitive) == 0 && !extra_info.value("pack_id").isEmpty();
-        if (!isModrinthPack) {
-            CustomMessageBox::selectable(this, tr("Import not available"),
-                                         tr("%1 only installs its selected modpacks. Importing other modpacks or files is not available.")
-                                             .arg(BuildConfig.LAUNCHER_DISPLAYNAME),
-                                         QMessageBox::Information)
-                ->exec();
-            return;
-        }
+        CustomMessageBox::selectable(this, tr("Import not available"),
+                                     tr("%1 only installs its selected modpacks. Importing other modpacks or files is not available.")
+                                         .arg(BuildConfig.LAUNCHER_DISPLAYNAME),
+                                     QMessageBox::Information)
+            ->exec();
+        return;
     }
 
     QString groupName;
