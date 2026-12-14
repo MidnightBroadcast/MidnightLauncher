@@ -1018,6 +1018,8 @@ SET(LAUNCHER_SOURCES
     ui/pages/modplatform/technic/TechnicPage.cpp
     ui/pages/modplatform/technic/TechnicPage.h
 
+    ui/pages/modplatform/CuratedPage.cpp
+    ui/pages/modplatform/CuratedPage.h
     ui/pages/modplatform/ImportPage.cpp
     ui/pages/modplatform/ImportPage.h
 

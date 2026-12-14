@@ -64,7 +64,7 @@
 #include <QValidator>
 #include <utility>
 
-#include "ui/pages/modplatform/modrinth/ModrinthPage.h"
+#include "ui/pages/modplatform/CuratedPage.h"
 #include "ui/widgets/PageContainer.h"
 
 NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
@@ -169,18 +169,9 @@ NewInstanceDialog::NewInstanceDialog(const QString& initialGroup,
     helpButton->setText(tr("Help"));
     connect(helpButton, &QPushButton::clicked, m_container, &PageContainer::help);
 
-    if (!url.isEmpty()) {
-        QUrl actualUrl(url);
-        const auto packId = extraInfo.value("pack_id");
-        if (actualUrl.scheme().compare("modrinth", Qt::CaseInsensitive) == 0 && !packId.isEmpty()) {
-            auto* page = dynamic_cast<ModrinthPage*>(m_container->getPage("modrinth"));
-            if (page) {
-                m_searchTerm = "#" + packId;
-                page->setSearchTerm(m_searchTerm);
-                m_container->selectPage(page->id());
-            }
-        }
-    }
+    // Installing from a link or file is not supported; only the curated modpacks are offered.
+    Q_UNUSED(url);
+    Q_UNUSED(extraInfo);
 
     updateDialogState();
 
@@ -233,7 +224,7 @@ QList<BasePage*> NewInstanceDialog::getPages()
 
     // Creating custom instances and importing/browsing other sources is intentionally not offered.
     // The modpacks that can be installed are listed in modplatform/CuratedModpacks.h.
-    pages.append(new ModrinthPage(this));
+    pages.append(new CuratedPage(this));
 
     return pages;
 }
