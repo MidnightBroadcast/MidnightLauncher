@@ -22,27 +22,21 @@
 
 namespace CuratedModpacks {
 
+/**
+ * Where the list of offered modpacks is downloaded from each time the modpack page is opened.
+ * This is the modpacks.json file at the root of the repository, so editing that file on GitHub
+ * changes what the launcher offers without releasing a new version of the launcher.
+ */
+inline const QString& listUrl()
+{
+    static const QString url = QStringLiteral("https://raw.githubusercontent.com/MidnightBroadcast/MidnightLauncher/develop/modpacks.json");
+    return url;
+}
+
 struct Modpack {
     QString name;         // shown in the list and used as the default instance name
     QString description;  // shown under the list when the pack is selected
-    QString url;          // direct download link to the modpack .zip (CurseForge format)
+    QString url;          // https download link to the modpack .zip (CurseForge format)
 };
-
-/**
- * The only modpacks this launcher offers for installation.
- *
- * Add one entry per modpack, for example:
- *
- *     { QStringLiteral("Midnight SMP"),
- *       QStringLiteral("The modpack for our survival server."),
- *       QStringLiteral("https://github.com/MidnightBroadcast/MidnightLauncher/releases/download/packs/MidnightSMP-1.0.zip") },
- *
- * While this list is empty the launcher offers no modpacks at all.
- */
-inline const QList<Modpack>& all()
-{
-    static const QList<Modpack> packs = {};
-    return packs;
-}
 
 }  // namespace CuratedModpacks
