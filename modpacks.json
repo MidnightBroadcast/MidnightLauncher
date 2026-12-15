@@ -1,3 +1,9 @@
 {
-  "modpacks": []
+  "modpacks": [
+    {
+      "name": "Inceptiom",
+      "description": "The modpack for FNAF Inception.",
+      "url": "https://github.com/MidnightBroadcast/MidnightLauncher/releases/download/inception/Inception.zip"
+    }
+  ]
 }
