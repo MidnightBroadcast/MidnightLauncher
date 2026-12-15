@@ -13,6 +13,14 @@ Midnight Launcher only installs modpacks from a fixed list. To change it, edit
 [`launcher/modplatform/CuratedModpacks.h`](launcher/modplatform/CuratedModpacks.h) and add the Modrinth
 project ID of each modpack you want to offer. Creating custom instances and importing other modpacks or files is disabled.
 
+## Shared key bindings
+
+By default, Midnight Launcher keeps the player's Minecraft key bindings the same in every modpack they play with
+the same account on that computer. The bindings are copied into a modpack's `options.txt` when it starts and saved
+back when the game closes, so a change made in one modpack shows up in the others the next time they are started.
+Only the `key_*` bindings are shared (not video, sound or other options). It can be switched off in
+**Settings → Minecraft → Game Window**.
+
 ## Building
 
 Midnight Launcher is built like Prism Launcher; see the

@@ -89,6 +89,16 @@
                 </property>
                </widget>
               </item>
+              <item row="6" column="0" colspan="6">
+               <widget class="QCheckBox" name="syncControlsCheck">
+                <property name="toolTip">
+                 <string>Uses the same key bindings in every modpack you play with the same account. Changes you make in one modpack are applied to the others the next time you start them.</string>
+                </property>
+                <property name="text">
+                 <string>Use the same key bindings in all modpacks</string>
+                </property>
+               </widget>
+              </item>
               <item row="5" column="0" colspan="6">
                <widget class="QCheckBox" name="quitAfterGameStopCheck">
                 <property name="text">

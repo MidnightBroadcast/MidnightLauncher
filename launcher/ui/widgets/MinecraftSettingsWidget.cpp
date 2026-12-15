@@ -195,6 +195,11 @@ void MinecraftSettingsWidget::loadSettings()
     m_ui->windowHeightSpinBox->setValue(settings->get("MinecraftWinHeight").toInt());
     m_ui->closeAfterLaunchCheck->setChecked(settings->get("CloseAfterLaunch").toBool());
     m_ui->quitAfterGameStopCheck->setChecked(settings->get("QuitAfterGameStop").toBool());
+    // shared by every instance, so it is only offered in the global settings
+    m_ui->syncControlsCheck->setVisible(m_instance == nullptr);
+    if (m_instance == nullptr) {
+        m_ui->syncControlsCheck->setChecked(APPLICATION->settings()->get("SyncControls").toBool());
+    }
 
     // Game Time
     m_ui->gameTimeGroupBox->setChecked(m_instance == nullptr || settings->get("OverrideGameTime").toBool());
@@ -348,6 +353,8 @@ void MinecraftSettingsWidget::saveSettings()
     if (m_instance != nullptr) {
         settings->set("OverrideWindow", window);
         settings->set("OverrideMiscellaneous", window);
+    } else {
+        APPLICATION->settings()->set("SyncControls", m_ui->syncControlsCheck->isChecked());
     }
 
     if (window) {
