@@ -17,15 +17,18 @@
  */
 #pragma once
 
+#include <QList>
 #include <QWidget>
 
+#include "modplatform/CuratedModpacks.h"
+#include "net/NetJob.h"
 #include "ui/pages/BasePage.h"
 
 class NewInstanceDialog;
 class QLabel;
 class QListWidget;
 
-/** Lists the modpacks from modplatform/CuratedModpacks.h and installs the selected one. */
+/** Downloads the modpack list (modpacks.json) and installs the selected modpack. */
 class CuratedPage : public QWidget, public BasePage {
     Q_OBJECT
 
@@ -45,7 +48,14 @@ class CuratedPage : public QWidget, public BasePage {
     void updateSelection();
 
    private:
+    void loadList();
+    void listLoaded(const QByteArray& data);
+    void listFailed(const QString& reason);
+
     NewInstanceDialog* m_dialog = nullptr;
     QListWidget* m_list = nullptr;
     QLabel* m_description = nullptr;
+    QList<CuratedModpacks::Modpack> m_packs;
+    NetJob::Ptr m_job;
+    bool m_loaded = false;
 };

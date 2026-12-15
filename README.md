@@ -9,9 +9,24 @@
 
 ## Selecting which modpacks are offered
 
-Midnight Launcher only installs modpacks from a fixed list. To change it, edit
-[`launcher/modplatform/CuratedModpacks.h`](launcher/modplatform/CuratedModpacks.h) and add the Modrinth
-project ID of each modpack you want to offer. Creating custom instances and importing other modpacks or files is disabled.
+Midnight Launcher only installs modpacks from a fixed list, which it downloads from
+[`modpacks.json`](modpacks.json) in this repository each time the modpack window is opened.
+Editing that file changes what everyone sees, without releasing a new version of the launcher:
+
+```json
+{
+  "modpacks": [
+    {
+      "name": "Midnight SMP",
+      "description": "The modpack for our survival server.",
+      "url": "https://github.com/MidnightBroadcast/MidnightLauncher/releases/download/packs/MidnightSMP-1.0.zip"
+    }
+  ]
+}
+```
+
+Each `url` must be an `https` link to a CurseForge-format modpack `.zip`. Creating custom instances and
+importing other modpacks or files is disabled.
 
 ## Building
 
