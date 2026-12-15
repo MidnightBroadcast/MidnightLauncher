@@ -894,6 +894,7 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
 
         m_settings->registerSetting("CloseAfterLaunch", false);
         m_settings->registerSetting("QuitAfterGameStop", false);
+        m_settings->registerSetting("SyncControls", true);
 
         m_settings->registerSetting("Env", "{}");
 

@@ -66,6 +66,7 @@
 #include "minecraft/launch/ModMinecraftJar.h"
 #include "minecraft/launch/PrintInstanceInfo.h"
 #include "minecraft/launch/ReconstructAssets.h"
+#include "minecraft/launch/SyncControls.h"
 #include "minecraft/launch/ScanModFolders.h"
 #include "minecraft/launch/VerifyJavaInstall.h"
 
@@ -1247,6 +1248,11 @@ LaunchTask* MinecraftInstance::createLaunchTask(AuthSessionPtr session, Minecraf
         process->appendStep(makeShared<ReconstructAssets>(pptr));
     }
 
+    // put the player's saved key bindings into this modpack
+    {
+        process->appendStep(makeShared<SyncControls>(pptr, this, session, SyncControls::Mode::LoadBeforeLaunch));
+    }
+
     {
         // actually launch the game
         auto step = makeShared<LauncherPartLaunch>(pptr);
@@ -1254,6 +1260,11 @@ LaunchTask* MinecraftInstance::createLaunchTask(AuthSessionPtr session, Minecraf
         step->setAuthSession(session);
         step->setTargetToJoin(targetToJoin);
         process->appendStep(step);
+    }
+
+    // keep any key bindings changed during this session for the player's other modpacks
+    {
+        process->appendStep(makeShared<SyncControls>(pptr, this, session, SyncControls::Mode::SaveAfterExit));
     }
 
     // run post-exit command if that's needed

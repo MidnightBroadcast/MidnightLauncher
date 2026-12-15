@@ -28,6 +28,14 @@ Editing that file changes what everyone sees, without releasing a new version of
 Each `url` must be an `https` link to a CurseForge-format modpack `.zip`. Creating custom instances and
 importing other modpacks or files is disabled.
 
+## Shared key bindings
+
+By default, Midnight Launcher keeps the player's Minecraft key bindings the same in every modpack they play with
+the same account on that computer. The bindings are copied into a modpack's `options.txt` when it starts and saved
+back when the game closes, so a change made in one modpack shows up in the others the next time they are started.
+Only the `key_*` bindings are shared (not video, sound or other options). It can be switched off in
+**Settings → Minecraft → Game Window**.
+
 ## Building
 
 Midnight Launcher is built like Prism Launcher; see the

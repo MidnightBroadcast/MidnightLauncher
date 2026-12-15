@@ -259,6 +259,10 @@ set(MINECRAFT_SOURCES
     minecraft/launch/PrintInstanceInfo.h
     minecraft/launch/ReconstructAssets.cpp
     minecraft/launch/ReconstructAssets.h
+    minecraft/launch/SyncControls.cpp
+    minecraft/launch/SyncControls.h
+    minecraft/ControlsOptions.cpp
+    minecraft/ControlsOptions.h
     minecraft/launch/ScanModFolders.cpp
     minecraft/launch/ScanModFolders.h
     minecraft/launch/VerifyJavaInstall.cpp
